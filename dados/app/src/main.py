@@ -1,17 +1,10 @@
 import dice
-from fastapi import FastAPI, HTTPException
-from typing import List
+from time import sleep
 
 
-app = FastAPI(title="Roll API", version="1.0.0")
-
-
-@app.get("/dice", response_model=list[int], tags=["Roll"])
-async def roll_dice(amount, sides)->List[int]:
-    """Roll dice."""
-    books = roll(amount, sides)
-    return books
-
-
-def roll(amount:int, sides:int)->list[int]:
+def roll(amount:int, sides:int):
     return dice.roll(f'{amount}d{sides}')
+
+for idx, result in enumerate(roll(5,6)):
+    print(f'Lanzamiento {idx+1} número obtenido {result}')
+    sleep(5)
